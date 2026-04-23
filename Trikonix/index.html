@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Trikonix — Digital Solutions & IT Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --brand:      #4144EB;
+    --brand-dark: #070CEB;
+    --yellow:     #EBCC0C;
+    --yellow-soft:#EAE155;
+    --bg:         #080910;
+    --bg-1:       #0D0E1B;
+    --bg-2:       #111327;
+    --bg-3:       #181A2E;
+    --border:     rgba(255,255,255,.07);
+    --border-hi:  rgba(65,68,235,.38);
+    --text:       #E8E9F3;
+    --muted:      #7B7F9E;
+    --muted-hi:   #A0A5C8;
+    --white:      #FFFFFF;
+    --radius:    16px;
+    --radius-sm: 10px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
+  h1,h2,h3,h4,h5{font-family:'Syne',sans-serif}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+  .tag{display:inline-flex;align-items:center;gap:6px;background:rgba(235,204,12,.1);color:var(--yellow);border:1px solid rgba(235,204,12,.2);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:5px 13px;border-radius:100px}
+  .tag::before{content:'▲';font-size:7px}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 64px}
+  .section-head .tag{margin-bottom:16px}
+  .section-head h2{font-size:clamp(2rem,4vw,2.75rem);font-weight:800;line-height:1.15;margin-bottom:16px;color:var(--text)}
+  .section-head p{color:var(--muted);font-size:1.0625rem;line-height:1.7}
+  .fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+  .fade-up.delay-1{transition-delay:.1s}.fade-up.delay-2{transition-delay:.2s}.fade-up.delay-3{transition-delay:.3s}.fade-up.delay-4{transition-delay:.4s}.fade-up.delay-5{transition-delay:.5s}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:100px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.9375rem;cursor:pointer;border:none;transition:all .25s ease;text-decoration:none}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(65,68,235,.45)}
+  .btn-outline{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+  .btn-outline:hover{background:var(--brand);color:#fff;transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border:1.5px solid var(--border)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+  .btn-yellow{background:var(--yellow);color:#0D0E1B}
+  .btn-yellow:hover{background:var(--yellow-soft);transform:translateY(-2px);box-shadow:0 8px 20px rgba(235,204,12,.3)}
+  .btn svg{width:17px;height:17px}
+
+  /* HEADER */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;background:rgba(8,9,16,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+  header.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.6)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.375rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:9px}
+  .logo-mark{width:34px;height:34px;background:var(--brand);clip-path:polygon(50% 0%,0% 100%,100% 100%);flex-shrink:0;display:inline-block}
+  .logo span{color:var(--brand)}
+  nav{display:flex;align-items:center;gap:28px}
+  nav a{color:var(--muted);font-size:.9375rem;font-weight:500;text-decoration:none;transition:color .2s}
+  nav a:hover{color:var(--text)}
+  .header-cta{display:flex;align-items:center;gap:10px}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+  .mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--bg-1);padding:24px;border-bottom:1px solid var(--border);flex-direction:column;gap:4px;z-index:99;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{color:var(--text);font-size:1rem;font-weight:500;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--border)}
+  @media(max-width:900px){nav,.header-cta .btn-ghost{display:none}.hamburger{display:flex}}
+
+  /* HERO */
+  #hero{padding:152px 0 96px;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 55% at 68% 38%,rgba(65,68,235,.13) 0%,transparent 70%),radial-gradient(ellipse 40% 35% at 18% 82%,rgba(235,204,12,.07) 0%,transparent 60%)}
+  .hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(65,68,235,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(65,68,235,.05) 1px,transparent 1px);background-size:56px 56px}
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(65,68,235,.1);border:1px solid rgba(65,68,235,.2);padding:6px 14px 6px 8px;border-radius:100px;margin-bottom:24px}
+  .hero-badge .dot{width:8px;height:8px;background:var(--brand);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+  .hero-badge span{font-size:12px;font-weight:600;color:#8B8FFF;letter-spacing:.04em}
+  .hero-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.1;margin-bottom:22px;color:var(--text)}
+  .hero-title em{font-style:normal;color:var(--brand);position:relative}
+  .hero-title em::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:3px;background:var(--yellow);border-radius:2px;z-index:-1}
+  .hero-sub{font-size:1.125rem;color:var(--muted);line-height:1.75;margin-bottom:34px;max-width:460px}
+  .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+  .hero-stats{display:flex;gap:32px}
+  .stat-num{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--text)}
+  .stat-num span{color:var(--brand)}
+  .stat-label{font-size:.8125rem;color:var(--muted);margin-top:2px}
+  .hero-card{background:var(--bg-2);border:1px solid var(--border);border-radius:24px;padding:30px;position:relative;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+  .hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--yellow))}
+  .hero-card-label{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+  .service-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+  .pill{padding:7px 13px;border-radius:100px;font-size:12.5px;font-weight:500;background:var(--bg-3);color:var(--muted-hi)}
+  .pill.active{background:var(--brand);color:#fff}
+  .pill.accent{background:rgba(235,204,12,.12);color:var(--yellow);border:1px solid rgba(235,204,12,.2)}
+  .bar-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+  .bar-track{height:6px;background:rgba(255,255,255,.07);border-radius:3px;margin-bottom:14px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand),#7B7FFF);animation:barFill 2.5s ease forwards}
+  @keyframes barFill{from{width:0}to{width:var(--w)}}
+  .floating-badge{position:absolute;background:var(--bg-1);border:1px solid var(--border);border-radius:14px;padding:9px 14px;box-shadow:0 8px 28px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--text)}
+  .floating-badge .fbi{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .fb1{top:-18px;right:-16px}.fb2{bottom:-14px;left:-14px}
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:44px}.hero-visual{order:-1}#hero{padding:116px 0 72px}}
+
+  /* SERVICES */
+  #services{padding:100px 0;background:var(--bg-1)}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .service-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .service-card:hover{transform:translateY(-5px);border-color:var(--border-hi);box-shadow:0 20px 40px rgba(65,68,235,.1)}
+  .service-card:hover .service-icon{background:var(--brand)}
+  .service-card:hover .service-icon svg{color:#fff}
+  .service-card.featured{background:var(--brand);border-color:transparent}
+  .service-card.featured .service-icon{background:rgba(255,255,255,.15)}
+  .service-card.featured .service-icon svg,.service-card.featured h3{color:#fff}
+  .service-card.featured p{color:rgba(255,255,255,.7)}
+  .service-card.featured::after{content:'★ Popular';position:absolute;top:14px;right:14px;background:var(--yellow);color:#0D0E1B;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:100px}
+  .service-icon{width:48px;height:48px;border-radius:13px;background:rgba(65,68,235,.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:background .3s}
+  .service-icon svg{width:22px;height:22px;color:var(--brand);transition:color .3s}
+  .service-card h3{font-size:1.0625rem;font-weight:700;margin-bottom:9px;color:var(--text)}
+  .service-card p{color:var(--muted);font-size:.9125rem;line-height:1.65}
+  @media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:580px){.services-grid{grid-template-columns:1fr}}
+
+  /* WHY US */
+  #why{padding:100px 0;background:var(--bg)}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .why-visual{background:var(--bg-2);border:1px solid var(--border);border-radius:24px;padding:44px 36px;position:relative;overflow:hidden}
+  .why-visual::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(65,68,235,.25) 0%,transparent 70%)}
+  .why-visual::after{content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(235,204,12,.12) 0%,transparent 70%)}
+  .why-metric{position:relative;z-index:1;margin-bottom:28px}
+  .why-metric:last-child{margin-bottom:0}
+  .why-metric-label{font-size:12.5px;color:var(--muted);margin-bottom:7px;font-weight:500}
+  .why-metric-bar{height:7px;background:rgba(255,255,255,.07);border-radius:4px;margin-bottom:5px}
+  .why-metric-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--yellow-soft))}
+  .why-metric-val{font-family:'Syne',sans-serif;font-size:.875rem;font-weight:700;color:var(--text)}
+  .why-features{display:flex;flex-direction:column;gap:16px}
+  .why-feature{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:var(--radius-sm);background:var(--bg-2);border:1px solid var(--border);transition:border-color .25s,box-shadow .25s}
+  .why-feature:hover{border-color:var(--border-hi);box-shadow:0 4px 20px rgba(65,68,235,.08)}
+  .why-feature-icon{width:38px;height:38px;border-radius:10px;background:rgba(65,68,235,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .why-feature-icon svg{width:18px;height:18px;color:var(--brand)}
+  .why-feature h4{font-size:.9375rem;font-weight:700;margin-bottom:3px;color:var(--text)}
+  .why-feature p{font-size:.875rem;color:var(--muted);line-height:1.6}
+  @media(max-width:900px){.why-grid{grid-template-columns:1fr;gap:44px}}
+
+  /* PORTFOLIO */
+  #portfolio{padding:100px 0;background:var(--bg-1)}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .portfolio-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s}
+  .portfolio-card:hover{transform:translateY(-5px);border-color:var(--border-hi)}
+  .portfolio-img{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .portfolio-icon-wrap{width:72px;height:72px;border-radius:20px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:transform .35s}
+  .portfolio-card:hover .portfolio-icon-wrap{transform:scale(1.08)}
+  .pf-bg1{background:linear-gradient(135deg,rgba(65,68,235,.15),rgba(65,68,235,.3))}
+  .pf-bg2{background:linear-gradient(135deg,rgba(235,204,12,.08),rgba(234,225,85,.18))}
+  .pf-bg3{background:linear-gradient(135deg,rgba(7,12,235,.15),rgba(65,68,235,.28))}
+  .pf-bg4{background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(139,92,246,.25))}
+  .pf-bg5{background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(239,68,68,.22))}
+  .pf-bg6{background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(16,185,129,.22))}
+  .pf-outcome{position:absolute;bottom:10px;left:10px;background:var(--yellow);color:#0D0E1B;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:100px}
+  .portfolio-body{padding:22px}
+  .portfolio-type{font-size:10.5px;font-weight:700;color:var(--brand);letter-spacing:.07em;text-transform:uppercase;margin-bottom:7px}
+  .portfolio-body h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:7px}
+  .portfolio-body p{font-size:.875rem;color:var(--muted);line-height:1.6}
+  @media(max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:580px){.portfolio-grid{grid-template-columns:1fr}}
+
+  /* PROCESS */
+  #process{padding:100px 0;background:var(--bg)}
+  .process-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+  .process-steps::before{content:'';position:absolute;top:27px;left:8%;right:8%;height:1.5px;background:linear-gradient(90deg,var(--brand),var(--yellow));z-index:0;opacity:.35}
+  .process-step{text-align:center;padding:0 6px;position:relative;z-index:1}
+  .step-circle{width:54px;height:54px;border-radius:50%;background:var(--bg-2);border:2px solid var(--brand);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Syne',sans-serif;font-weight:800;font-size:.9375rem;color:var(--brand);transition:background .3s,color .3s}
+  .process-step:hover .step-circle{background:var(--brand);color:#fff}
+  .process-step h4{font-size:.875rem;font-weight:700;margin-bottom:5px;color:var(--text)}
+  .process-step p{font-size:.8rem;color:var(--muted);line-height:1.5}
+  @media(max-width:900px){.process-steps{grid-template-columns:repeat(3,1fr);gap:28px}.process-steps::before{display:none}}
+  @media(max-width:580px){.process-steps{grid-template-columns:repeat(2,1fr)}}
+
+  /* TEAM */
+  #team{padding:100px 0;background:var(--bg-1)}
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .team-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .team-card:hover{transform:translateY(-6px);border-color:var(--border-hi);box-shadow:0 20px 48px rgba(65,68,235,.12)}
+  .team-card-top{padding:36px 28px 24px;text-align:center;position:relative}
+  .team-card-top::before{content:'';position:absolute;top:0;left:0;right:0;height:88px;background:linear-gradient(135deg,rgba(65,68,235,.14),rgba(65,68,235,.04))}
+  .team-avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;position:relative;z-index:1;border:3px solid var(--border-hi);overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:2rem}
+  .team-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .team-name{font-size:1.125rem;font-weight:800;color:var(--text);margin-bottom:4px;position:relative;z-index:1}
+  .team-role{font-size:.775rem;font-weight:700;color:var(--brand);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;position:relative;z-index:1}
+  .team-bio{font-size:.875rem;color:var(--muted);line-height:1.65;position:relative;z-index:1}
+  .team-card-bottom{padding:16px 28px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .team-skills{display:flex;gap:6px;flex-wrap:wrap}
+  .team-skill{font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:100px;background:rgba(65,68,235,.1);color:var(--brand);border:1px solid rgba(65,68,235,.2)}
+  .team-socials{display:flex;gap:6px;flex-shrink:0}
+  .team-social{width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:var(--bg-3);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:border-color .2s,background .2s,color .2s}
+  .team-social:hover{border-color:var(--brand);background:var(--brand);color:#fff}
+  .team-social svg{width:14px;height:14px}
+  @media(max-width:900px){.team-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:580px){.team-grid{grid-template-columns:1fr}}
+
+  /* TESTIMONIALS */
+  #testimonials{padding:100px 0;background:var(--bg)}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .testi-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:transform .3s,border-color .3s}
+  .testi-card:hover{transform:translateY(-4px);border-color:var(--border-hi)}
+  .testi-stars{color:var(--yellow);font-size:.9375rem;margin-bottom:14px}
+  .testi-quote{font-size:.9375rem;color:var(--muted-hi);line-height:1.75;margin-bottom:22px;font-style:italic;position:relative}
+  .testi-quote::before{content:'\201C';font-family:'Syne',sans-serif;font-size:3.5rem;color:rgba(65,68,235,.15);position:absolute;top:-16px;left:-6px;line-height:1}
+  .testi-author{display:flex;align-items:center;gap:12px}
+  .testi-avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:.875rem;color:#fff}
+  .av1{background:var(--brand)}.av2{background:var(--brand-dark)}.av3{background:#7C3AED}
+  .testi-name{font-weight:700;font-size:.9375rem;color:var(--text)}
+  .testi-role{font-size:.8125rem;color:var(--muted)}
+  @media(max-width:900px){.testi-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:580px){.testi-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  #faq{padding:100px 0;background:var(--bg-1)}
+  .faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+  .faq-item{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;transition:border-color .25s}
+  .faq-item.open{border-color:var(--border-hi)}
+  .faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:600;font-size:.9375rem;color:var(--text);user-select:none}
+  .faq-icon{width:26px;height:26px;border-radius:8px;background:rgba(65,68,235,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s,transform .3s;font-size:15px;color:var(--brand)}
+  .faq-item.open .faq-icon{background:var(--brand);color:#fff;transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.9375rem;color:var(--muted);line-height:1.7;padding:0 22px}
+  .faq-item.open .faq-a{max-height:300px;padding:0 22px 18px}
+
+  /* CTA */
+  #cta-banner{padding:80px 0;background:linear-gradient(135deg,var(--brand),var(--brand-dark));position:relative;overflow:hidden}
+  #cta-banner::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.05)}
+  #cta-banner::after{content:'';position:absolute;bottom:-70px;left:8%;width:200px;height:200px;border-radius:50%;background:rgba(235,204,12,.1)}
+  .cta-inner{text-align:center;position:relative;z-index:1}
+  .cta-inner h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:14px}
+  .cta-inner p{color:rgba(255,255,255,.65);font-size:1.0625rem;margin-bottom:34px;max-width:500px;margin-left:auto;margin-right:auto}
+  .cta-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+
+  /* CONTACT */
+  #contact{padding:100px 0;background:var(--bg)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+  .contact-info h2{font-size:1.875rem;font-weight:800;margin-bottom:12px;color:var(--text)}
+  .contact-info>p{color:var(--muted);line-height:1.7;margin-bottom:28px}
+  .contact-detail{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.9375rem;color:var(--text);text-decoration:none;transition:color .2s}
+  .contact-detail:hover{color:var(--brand)}
+  .cd-icon{width:38px;height:38px;border-radius:10px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cd-icon svg{width:17px;height:17px;color:#fff}
+  .contact-form{background:var(--bg-2);border:1px solid var(--border);border-radius:20px;padding:36px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+  .form-group label{font-size:.875rem;font-weight:600;color:var(--muted-hi)}
+  .form-group input,.form-group select,.form-group textarea{padding:11px 15px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:.9375rem;color:var(--text);background:var(--bg-3);transition:border-color .2s,box-shadow .2s;outline:none;width:100%}
+  .form-group select option{background:var(--bg-2)}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(65,68,235,.15)}
+  .form-group textarea{resize:vertical;min-height:96px}
+  .form-group input.error,.form-group select.error,.form-group textarea.error{border-color:#EF4444}
+  .form-error{font-size:.75rem;color:#EF4444;display:none}
+  .form-error.show{display:block}
+  .form-success{display:none;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:var(--radius-sm);padding:14px;text-align:center;color:#34D399;font-weight:600;margin-top:14px}
+  .form-success.show{display:block}
+  .form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted)}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+
+  /* FOOTER */
+  footer{background:#050509;padding:64px 0 28px;border-top:1px solid var(--border)}
+  .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px}
+  .footer-brand .logo{color:var(--text);display:inline-flex}
+  .footer-brand p{margin-top:14px;color:var(--muted);font-size:.9rem;line-height:1.7;max-width:260px;margin-bottom:22px}
+  .social-links{display:flex;gap:8px}
+  .social-link{width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:var(--bg-2);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:13px;transition:border-color .2s,background .2s,color .2s}
+  .social-link:hover{border-color:var(--brand);background:var(--brand);color:#fff}
+  .social-link svg{width:14px;height:14px}
+  .footer-col h5{font-size:.9375rem;font-weight:700;color:var(--text);margin-bottom:18px}
+  .footer-col a{display:block;color:var(--muted);font-size:.9rem;text-decoration:none;margin-bottom:9px;transition:color .2s}
+  .footer-col a:hover{color:var(--text)}
+  .footer-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .footer-bottom p{color:var(--muted);font-size:.875rem}
+  .footer-bottom .made-with{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.875rem}
+  .footer-bottom .made-with span{color:var(--yellow)}
+  @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:580px){.footer-grid{grid-template-columns:1fr}}
+
+  /* SCROLL TOP */
+  #scrollTop{position:fixed;bottom:28px;right:28px;z-index:99;width:42px;height:42px;border-radius:11px;background:var(--brand);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 4px 18px rgba(65,68,235,.5)}
+  #scrollTop.show{opacity:1;pointer-events:all}
+  #scrollTop:hover{transform:translateY(-3px)}
+  #scrollTop svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo"><div class="logo-mark"></div>Trikon<span>ix</span></a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-cta">
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+        <a href="#contact" class="btn btn-primary">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#why" onclick="closeMobile()">Why Us</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#team" onclick="closeMobile()">Team</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#contact" onclick="closeMobile()" class="btn btn-primary" style="border-radius:100px;text-align:center;margin-top:8px">Get a Quote ↗</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge fade-up"><div class="dot"></div><span>Available for new projects</span></div>
+        <h1 class="hero-title fade-up delay-1">We Build <em>Digital</em><br/>Solutions That<br/>Drive Growth</h1>
+        <p class="hero-sub fade-up delay-2">Modern websites, web apps, and full-stack development that help businesses grow. Clean code, great design, real results.</p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#contact" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Start Your Project</a>
+          <a href="#portfolio" class="btn btn-ghost">View Our Work</a>
+        </div>
+        <div class="hero-stats fade-up delay-4">
+          <div><div class="stat-num">50<span>+</span></div><div class="stat-label">Projects Delivered</div></div>
+          <div><div class="stat-num">3<span>+</span></div><div class="stat-label">Years Experience</div></div>
+          <div><div class="stat-num">98<span>%</span></div><div class="stat-label">Client Satisfaction</div></div>
+        </div>
+      </div>
+      <div class="hero-visual fade-up delay-2">
+        <div class="hero-card">
+          <div class="hero-card-label">Trikonix — Project Dashboard</div>
+          <div class="service-pills">
+            <span class="pill active">Web Development</span><span class="pill">UI Design</span>
+            <span class="pill accent">Full-Stack</span><span class="pill">Consulting</span>
+          </div>
+          <div class="bar-label"><span>Frontend</span><span>95%</span></div><div class="bar-track"><div class="bar-fill" style="--w:95%"></div></div>
+          <div class="bar-label"><span>Backend</span><span>88%</span></div><div class="bar-track"><div class="bar-fill" style="--w:88%"></div></div>
+          <div class="bar-label"><span>Design</span><span>92%</span></div><div class="bar-track"><div class="bar-fill" style="--w:92%"></div></div>
+          <div class="floating-badge fb1"><div class="fbi" style="background:rgba(16,185,129,.15)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>Project Launched</div>
+          <div class="floating-badge fb2"><div class="fbi" style="background:rgba(65,68,235,.15)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8B8FFF" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>On-time Delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head fade-up"><div class="tag">What We Do</div><h2>Services Built for Modern Business</h2><p>From concept to launch, we cover every layer of your digital presence with precision and care.</p></div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 7h20M8 21h8M12 17v4"/></svg></div>
+        <h3>Web Design</h3><p>Pixel-perfect, user-centered designs that look premium and convert visitors into customers.</p>
+      </div>
+      <div class="service-card featured fade-up delay-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Web Development</h3><p>Fast, scalable, SEO-friendly websites built with the latest technologies like Next.js and React.</p>
+      </div>
+      <div class="service-card fade-up delay-2">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 10h6M12 18h.01"/></svg></div>
+        <h3>Web Apps</h3><p>Custom web applications tailored to your business logic, with clean UX and reliable performance.</p>
+      </div>
+      <div class="service-card fade-up delay-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Frontend Development</h3><p>Beautiful, responsive interfaces that work flawlessly on every device and screen size.</p>
+      </div>
+      <div class="service-card fade-up delay-2">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <h3>Backend Development</h3><p>Robust APIs and server-side logic that power your application with security and speed.</p>
+      </div>
+      <div class="service-card fade-up delay-3">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></div>
+        <h3>Full-Stack Development</h3><p>End-to-end solutions from database to deployment — one team, one vision, zero gaps.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <h3>IT Consulting</h3><p>Strategic guidance to help you choose the right tech stack, architecture, and digital roadmap.</p>
+      </div>
+      <div class="service-card fade-up delay-1">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>Graphic Design</h3><p>Logos, brand identities, and visual assets that make your business instantly recognizable.</p>
+      </div>
+      <div class="service-card fade-up delay-2">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+        <h3>IT Services</h3><p>Comprehensive technical support, system setup, and infrastructure management for your team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-visual fade-up">
+        <div class="why-metric"><div class="why-metric-label">Project Delivery Rate</div><div class="why-metric-bar"><div class="why-metric-fill" style="width:96%"></div></div><div class="why-metric-val">96% on time</div></div>
+        <div class="why-metric"><div class="why-metric-label">Client Retention</div><div class="why-metric-bar"><div class="why-metric-fill" style="width:89%"></div></div><div class="why-metric-val">89% return for more</div></div>
+        <div class="why-metric"><div class="why-metric-label">Code Quality Score</div><div class="why-metric-bar"><div class="why-metric-fill" style="width:94%"></div></div><div class="why-metric-val">94% average review</div></div>
+        <div class="why-metric"><div class="why-metric-label">Support Response</div><div class="why-metric-bar"><div class="why-metric-fill" style="width:100%"></div></div><div class="why-metric-val">Under 24 hours</div></div>
+      </div>
+      <div>
+        <div class="fade-up">
+          <div class="tag" style="margin-bottom:16px">Why Trikonix</div>
+          <h2 style="font-size:clamp(1.75rem,3.5vw,2.4rem);font-weight:800;margin-bottom:14px;color:var(--text)">Your Digital Partner,<br/>Not Just a Vendor</h2>
+          <p style="color:var(--muted);line-height:1.75;margin-bottom:28px">We don't just deliver code. We understand your business, think about your users, and build things that actually work — on time, on budget, built to last.</p>
+        </div>
+        <div class="why-features">
+          <div class="why-feature fade-up delay-1"><div class="why-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div><h4>Modern Design, Clean Code</h4><p>Every project is built with current best practices — readable, maintainable, and scalable from day one.</p></div></div>
+          <div class="why-feature fade-up delay-2"><div class="why-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><h4>Fast, Reliable Delivery</h4><p>We respect your deadlines and communicate proactively — no surprises, just results.</p></div></div>
+          <div class="why-feature fade-up delay-3"><div class="why-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div><h4>Business-First Thinking</h4><p>We ask the right questions upfront so the solution fits your goals — not just a technical spec.</p></div></div>
+          <div class="why-feature fade-up delay-4"><div class="why-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div><div><h4>Long-Term Support</h4><p>We're here after launch too. Updates, fixes, or new features — we've got you covered.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="section-head fade-up"><div class="tag">Our Work</div><h2>Selected Projects</h2><p>Real work. Real results. A snapshot of what we've built for clients across industries.</p></div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card fade-up">
+        <div class="portfolio-img pf-bg1"><div class="portfolio-icon-wrap"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8B8FFF" stroke-width="1.75"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div class="pf-outcome">+130% Conversions</div></div>
+        <div class="portfolio-body"><div class="portfolio-type">E-Commerce · Next.js</div><h3>ShopForge — Online Store</h3><p>Rebuilt a slow WooCommerce store as a headless Next.js app. Cut load time 70%, boosted conversions significantly.</p></div>
+      </div>
+      <div class="portfolio-card fade-up delay-1">
+        <div class="portfolio-img pf-bg2"><div class="portfolio-icon-wrap"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D4B800" stroke-width="1.75"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div class="pf-outcome">+40% Efficiency</div></div>
+        <div class="portfolio-body"><div class="portfolio-type">SaaS Dashboard · React</div><h3>DataPulse — Analytics Platform</h3><p>Custom analytics dashboard for a logistics company. Real-time data, role-based access, clean mobile UX.</p></div>
+      </div>
+      <div class="portfolio-card fade-up delay-2">
+        <div class="portfolio-img pf-bg3"><div class="portfolio-icon-wrap"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7B7FFF" stroke-width="1.75"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="pf-outcome">2k+ Active Users</div></div>
+        <div class="portfolio-body"><div class="portfolio-type">Web App · Full-Stack</div><h3>MedBook — Appointment System</h3><p>End-to-end booking platform for a healthcare clinic. Patients book, doctors manage, admin controls everything.</p></div>
+      </div>
+      <div class="portfolio-card fade-up delay-1">
+        <div class="portfolio-img pf-bg4"><div class="portfolio-icon-wrap"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="1.75"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg></div><div class="pf-outcome">500+ Students</div></div>
+        <div class="portfolio-body"><div class="portfolio-type">EdTech · Next.js + Stripe</div><h3>LearnLoop — Course Platform</h3><p>A learning management platform with course uploads, video streaming, payments, and progress tracking.</p></div>
+      </div>
+      <div class="portfolio-card fade-up delay-2">
+        <div class="portfolio-img pf-bg5"><div class="portfolio-icon-wrap"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="1.75"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2"/><path d="M7 2v20"/><path d="M21 15V2s-5 3-5 9v1h5v3a2 2 0 01-4 0"/></svg></div><div class="pf-outcome">3x Order Volume</div></div>
+        <div class="portfolio-body"><div class="portfolio-type">Branding + Web · Design</div><h3>Crispy Corner — Restaurant Brand</h3><p>Full rebrand with logo, menu design, and a mobile-first website with online ordering integration.</p></div>
+      </div>
+      <div class="portfolio-card fade-up delay-3">
+        <div class="portfolio-img pf-bg6"><div class="portfolio-icon-wrap"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.75"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="17"/><line x1="9.5" y1="14.5" x2="14.5" y2="14.5"/></svg></div><div class="pf-outcome">Core Vitals: 42→97</div></div>
+        <div class="portfolio-body"><div class="portfolio-type">Corporate · Next.js Migration</div><h3>NovaCorp — Corporate Redesign</h3><p>Migrated a legacy corporate site to Next.js. Core Web Vitals went from 42 to 97.</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px" class="fade-up"><a href="#contact" class="btn btn-outline">Start a Similar Project ↗</a></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-head fade-up"><div class="tag">How We Work</div><h2>Our 6-Step Process</h2><p>A clear, structured workflow so you always know what's happening and what's next.</p></div>
+    <div class="process-steps">
+      <div class="process-step fade-up"><div class="step-circle">01</div><h4>Discovery</h4><p>We learn your business, goals, and audience before touching a line of code.</p></div>
+      <div class="process-step fade-up delay-1"><div class="step-circle">02</div><h4>Planning</h4><p>Sitemap, feature scope, and a clear timeline so nothing gets missed.</p></div>
+      <div class="process-step fade-up delay-2"><div class="step-circle">03</div><h4>Design</h4><p>Wireframes and visual mockups tailored to your brand and users.</p></div>
+      <div class="process-step fade-up delay-3"><div class="step-circle">04</div><h4>Development</h4><p>Clean, tested, production-ready code with regular progress updates.</p></div>
+      <div class="process-step fade-up delay-4"><div class="step-circle">05</div><h4>Testing</h4><p>QA across devices and browsers, performance checks, and bug fixes.</p></div>
+      <div class="process-step fade-up delay-5"><div class="step-circle">06</div><h4>Launch & Support</h4><p>Go live with confidence. We stay on for post-launch iterations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-head fade-up"><div class="tag">The Team</div><h2>People Behind Trikonix</h2><p>Three founders. One shared vision — to build digital products that actually move the needle for our clients.</p></div>
+    <div class="team-grid">
+
+      <!-- Partner 1 — Muhammad -->
+      <div class="team-card fade-up">
+        <div class="team-card-top">
+          <!-- Replace the src below with your actual photo URL -->
+          <div class="team-avatar" style="background:linear-gradient(135deg,#4144EB,#070CEB);color:#fff">
+            <img src="" alt="Muhammad" onerror="this.style.display='none'"/>M
+          </div>
+          <div class="team-name">Muhammad</div>
+          <div class="team-role">Founder &amp; Lead Developer</div>
+          <p class="team-bio">Full-stack developer and agency founder with a passion for clean code and scalable web solutions. Specializes in Next.js, React, and modern frontend architecture.</p>
+        </div>
+        <div class="team-card-bottom">
+          <div class="team-skills"><span class="team-skill">Next.js</span><span class="team-skill">React</span><span class="team-skill">Node.js</span></div>
+          <div class="team-socials">
+            <!-- Replace href="#" with real profile URLs -->
+            <a class="team-social" href="#" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="team-social" href="#" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </a>
+            <a class="team-social" href="#" title="Twitter/X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partner 2 — Ali (update name/bio/photo) -->
+      <div class="team-card fade-up delay-2">
+        <div class="team-card-top">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#7C3AED,#4144EB);color:#fff">
+            <img src="" alt="Ali" onerror="this.style.display='none'"/>A
+          </div>
+          <div class="team-name">Ali Hassan</div>
+          <div class="team-role">Co-Founder &amp; UI/UX Designer</div>
+          <p class="team-bio">Creative designer with an eye for detail and a deep understanding of user behavior. Crafts interfaces that are both beautiful and conversion-focused.</p>
+        </div>
+        <div class="team-card-bottom">
+          <div class="team-skills"><span class="team-skill">Figma</span><span class="team-skill">UI/UX</span><span class="team-skill">Branding</span></div>
+          <div class="team-socials">
+            <a class="team-social" href="#" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="team-social" href="#" title="Dribbble">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+            </a>
+            <a class="team-social" href="#" title="Twitter/X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partner 3 — Usman (update name/bio/photo) -->
+      <div class="team-card fade-up delay-4">
+        <div class="team-card-top">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#EBCC0C,#EAE155);color:#0D0E1B">
+            <img src="" alt="Usman" onerror="this.style.display='none'"/>U
+          </div>
+          <div class="team-name">Usman Khan</div>
+          <div class="team-role">Co-Founder &amp; Backend Engineer</div>
+          <p class="team-bio">Systems thinker and backend specialist who architects reliable, secure APIs and databases. Ensures every product performs under pressure and scales effortlessly.</p>
+        </div>
+        <div class="team-card-bottom">
+          <div class="team-skills"><span class="team-skill">Node.js</span><span class="team-skill">PostgreSQL</span><span class="team-skill">DevOps</span></div>
+          <div class="team-socials">
+            <a class="team-social" href="#" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="team-social" href="#" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </a>
+            <a class="team-social" href="#" title="Twitter/X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head fade-up"><div class="tag">Client Feedback</div><h2>What Our Clients Say</h2><p>We let results speak for themselves — but our clients do a pretty good job of it too.</p></div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up"><div class="testi-stars">★★★★★</div><p class="testi-quote">Trikonix transformed our outdated site into something we're genuinely proud to show clients. Responsive, fast, and they actually understood our business needs.</p><div class="testi-author"><div class="testi-avatar av1">SA</div><div><div class="testi-name">Sara Ahmed</div><div class="testi-role">Founder, BrightSpace Agency</div></div></div></div>
+      <div class="testi-card fade-up delay-1"><div class="testi-stars">★★★★★</div><p class="testi-quote">The web app they built saved our operations team hours every week. Works perfectly, and when we needed changes after launch they handled it without hassle.</p><div class="testi-author"><div class="testi-avatar av2">MK</div><div><div class="testi-name">Mikael Kovacs</div><div class="testi-role">Operations Manager, LogiTrack</div></div></div></div>
+      <div class="testi-card fade-up delay-2"><div class="testi-stars">★★★★★</div><p class="testi-quote">Professional from start to finish. Clear communication, on-time delivery, and a final product that exceeded what we imagined. Highly recommend to any startup.</p><div class="testi-author"><div class="testi-avatar av3">LP</div><div><div class="testi-name">Layla Patel</div><div class="testi-role">CEO, NovaNest Startups</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head fade-up"><div class="tag">Common Questions</div><h2>Frequently Asked Questions</h2><p>Everything you need to know before starting your project with us.</p></div>
+    <div class="faq-list">
+      <div class="faq-item fade-up"><div class="faq-q">What services does Trikonix offer?<div class="faq-icon">+</div></div><div class="faq-a">We offer web design, web development, full-stack development, web apps, frontend and backend development, IT consulting, graphic design, and ongoing IT support.</div></div>
+      <div class="faq-item fade-up delay-1"><div class="faq-q">How long does a typical project take?<div class="faq-icon">+</div></div><div class="faq-a">A landing page: 1–2 weeks. A full website: 3–6 weeks. A custom web app: 6–12+ weeks. We give you a clear timeline after the discovery call — no surprises.</div></div>
+      <div class="faq-item fade-up delay-2"><div class="faq-q">Do you provide ongoing support after launch?<div class="faq-icon">+</div></div><div class="faq-a">Yes. We offer post-launch support packages covering bug fixes, updates, performance monitoring, and new feature additions. We're a long-term partner, not a one-time vendor.</div></div>
+      <div class="faq-item fade-up delay-3"><div class="faq-q">Can you redesign my existing website?<div class="faq-icon">+</div></div><div class="faq-a">Absolutely. We handle full redesigns from a fresh visual identity to a complete tech migration. We audit your site first and build a plan that improves both design and performance.</div></div>
+      <div class="faq-item fade-up delay-4"><div class="faq-q">Do you build custom web applications?<div class="faq-icon">+</div></div><div class="faq-a">Yes — it's one of our strengths. We've built booking systems, SaaS dashboards, inventory tools, e-commerce platforms, and more. If you have a specific workflow, we can build around it.</div></div>
+      <div class="faq-item fade-up delay-5"><div class="faq-q">What technologies do you use?<div class="faq-icon">+</div></div><div class="faq-a">Our primary stack is Next.js, React, TypeScript, Tailwind CSS, and Node.js. For databases we use PostgreSQL, MongoDB, and Firebase. We always choose the right tool for your specific project.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="tag fade-up" style="margin-bottom:18px">Ready to Start?</div>
+      <h2 class="fade-up delay-1">Let's Build Something<br/>Great Together</h2>
+      <p class="fade-up delay-2">Whether you have a full brief or just an idea — reach out. We'll figure out the rest together.</p>
+      <div class="cta-actions fade-up delay-3">
+        <a href="#contact" class="btn btn-yellow">Get a Free Quote ↗</a>
+        <a href="#contact" class="btn" style="background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.2)">Book a Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="tag" style="margin-bottom:16px">Get In Touch</div>
+        <h2 class="contact-info">Start Your Project Today</h2>
+        <p class="contact-info" style="margin-top:14px">Tell us about your project. We'll review your brief and get back to you within 24 hours with a plan and a quote.</p>
+        <a class="contact-detail" href="mailto:hello@trikonix.com"><div class="cd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>hello@trikonix.com</a>
+        <a class="contact-detail" href="https://wa.me/923001234567" target="_blank"><div class="cd-icon" style="background:#25D366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>WhatsApp Us</a>
+        <div class="contact-detail" style="cursor:default"><div class="cd-icon" style="background:var(--bg-3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>Response within 24 hours</div>
+      </div>
+      <div class="contact-form fade-up delay-2">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="name">Full Name *</label><input type="text" id="name" placeholder="John Smith" required/><span class="form-error" id="nameErr">Please enter your name.</span></div>
+            <div class="form-group"><label for="email">Email Address *</label><input type="email" id="email" placeholder="john@company.com" required/><span class="form-error" id="emailErr">Please enter a valid email.</span></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="company">Company / Brand</label><input type="text" id="company" placeholder="Optional"/></div>
+            <div class="form-group"><label for="project">Project Type *</label><select id="project" required><option value="">Select a service...</option><option>Web Design</option><option>Web Development</option><option>Web App</option><option>Full-Stack Project</option><option>Graphic Design</option><option>IT Consulting</option><option>IT Services</option><option>Other</option></select><span class="form-error" id="projectErr">Please select a project type.</span></div>
+          </div>
+          <div class="form-group"><label for="budget">Budget Range</label><select id="budget"><option value="">Select a budget range...</option><option>Under $500</option><option>$500 – $1,000</option><option>$1,000 – $3,000</option><option>$3,000 – $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></div>
+          <div class="form-group"><label for="message">Project Details *</label><textarea id="message" placeholder="Describe your project, goals, and anything we should know..." required></textarea><span class="form-error" id="messageErr">Please tell us about your project.</span></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:15px;border-radius:12px">Send My Project Brief <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <div class="form-success" id="formSuccess">✅ Thanks! We'll get back to you within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo"><div class="logo-mark"></div>Trikon<span>ix</span></a>
+        <p>Your modern digital partner — blending technology, design, and strategy to help businesses grow online.</p>
+        <div class="social-links">
+          <a class="social-link" href="#" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="social-link" href="#" title="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+          <a class="social-link" href="#" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+          <a class="social-link" href="#" title="Dribbble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Services</h5><a href="#services">Web Design</a><a href="#services">Web Development</a><a href="#services">Web Apps</a><a href="#services">Full-Stack Dev</a><a href="#services">IT Consulting</a><a href="#services">Graphic Design</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="#">About Trikonix</a><a href="#portfolio">Portfolio</a><a href="#process">Our Process</a><a href="#team">Meet the Team</a><a href="#contact">Contact Us</a></div>
+      <div class="footer-col"><h5>Contact</h5><a href="mailto:hello@trikonix.com">hello@trikonix.com</a><a href="https://wa.me/923001234567" target="_blank">WhatsApp</a><a href="#">LinkedIn</a><a href="#contact">Start a Project</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Trikonix. All rights reserved.</p><div class="made-with">Built with <span>♥</span> by Trikonix</div></div>
+  </div>
+</footer>
+
+<button id="scrollTop" aria-label="Scroll to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+<script>
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+});
+document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+function closeMobile() { mobileMenu.classList.remove('open'); }
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  const fields = [
+    {id:'name',err:'nameErr',check:v=>v.trim().length>=2},
+    {id:'email',err:'emailErr',check:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
+    {id:'project',err:'projectErr',check:v=>v!==''},
+    {id:'message',err:'messageErr',check:v=>v.trim().length>=10},
+  ];
+  fields.forEach(({id,err,check}) => {
+    const el = document.getElementById(id);
+    const errEl = document.getElementById(err);
+    const ok = check(el.value);
+    el.classList.toggle('error',!ok);
+    errEl.classList.toggle('show',!ok);
+    if(!ok) valid=false;
+  });
+  if(valid) {
+    const btn = this.querySelector('button[type=submit]');
+    btn.textContent='Sending…';btn.disabled=true;
+    setTimeout(()=>{document.getElementById('formSuccess').classList.add('show');btn.innerHTML='Sent ✓';this.reset();},1200);
+  }
+});
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
